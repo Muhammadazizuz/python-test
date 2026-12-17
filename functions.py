@@ -37,3 +37,25 @@ print("result3: ", result3)
 
 result4 = greet_person(name = "Johnson") #keyword argument
 print("result4: ", result4)
+
+
+# SCOPE
+
+b = 100 #3 darajadagi muhimlik
+
+def calculate(a) : #parametr 2-darajadagi muhimlik
+    c = a*b #qo'llanish o'rni 1-darajadagi muhimlik
+    print(f"the value of c: ", {c})
+
+def calculate1(a, b=20) : #parametr 2-darajadagi muhimlik
+    c = a*b #qo'llanish o'rni 1-darajadagi muhimlik
+    print(f"the value of c: ", {c})
+
+def calculate2(a) : #parametr 2-darajadagi muhimlik
+    b = 30
+    c = a*b #qo'llanish o'rni 1-darajadagi muhimlik
+    print(f"the value of c: ", {c})
+
+calculate(10)
+calculate1(10)
+calculate2(100)
