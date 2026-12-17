@@ -43,3 +43,47 @@ print("new_message: ", new_msg)
 
 #static method
 Person.explain()
+
+
+
+#-=-=-=-=----=-=-=-special/magic methods=-=-=-===-=-=-=
+
+# __init__ __new__ __str__ __call__ __getitems__ __eq__ __len__ ...
+
+class Car():
+    #state
+    description = "this class makes cars"
+
+    #constructor
+    def __init__(self, name, year):
+        self.name = name
+        self.year = year
+
+    #method
+    def __new__(cls, *args):
+        print("* __new__ *")
+        return super().__new__(cls)
+
+    def start_engine(self):
+        print(f"the {self.name} has started the engine")
+
+    def stop_engine(self):
+        print(f"the {self.name} has stopped the engine")
+
+
+    def __str__(self):
+        return f"{self.name} was produced ain {self.year} year!"
+    
+    def __call__(self):
+        print("Object called as function!")
+        return True
+
+
+my_car = Car("Toyota", 2025)
+my_car.start_engine()
+my_car.stop_engine()
+
+print("-------")
+your_car = Car("Toyota", 2026)
+print(your_car)
+your_car()
