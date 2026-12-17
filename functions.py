@@ -24,3 +24,16 @@ print("result1: ", result1)
 
 result2 = greet("John")
 print("result2: ", result2)
+
+
+# Keyword and default arguments;
+
+def greet_person(name, age =20): #bu yerda age default varibale
+    print("greet_person func. has been executed.")
+    return f"Hi {name}, you are {age} years old"
+
+result3 = greet_person(name = "John", age=33) #keyword argument
+print("result3: ", result3)
+
+result4 = greet_person(name = "Johnson") #keyword argument
+print("result4: ", result4)
